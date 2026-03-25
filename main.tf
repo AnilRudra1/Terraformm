@@ -19,3 +19,12 @@ module "ec2" {
   subnet_id = module.network.subnet_id
   vpc_id    = module.network.vpc_id
 }
+
+terraform {
+  backend "s3" {
+    bucket         = "terraformmm"
+    key            = "project/terraform.tfstate"
+    region         = "us-east-1"
+    dynamodb_table = "terraform-lock"
+  }
+}
